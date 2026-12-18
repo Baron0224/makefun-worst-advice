@@ -166,11 +166,37 @@ def check_required_elements(line):
     return has_quote and has_first_person and has_damage and has_number
 
 
+def check_damage_after_advice(line):
+    # Criterion 3 ordering: the damage must land in the second
+    # sentence, after the advice. A damage word inside the quoted
+    # advice itself would spoil the turn before it happens.
+    sentences = [s for s in line.split(".") if s.strip()]
+    if len(sentences) != 2:
+        return False
+    first_ws = set(words_of(sentences[0]))
+    second_ws = set(words_of(sentences[1]))
+    return not (first_ws & DAMAGE_MARKERS) and bool(second_ws & DAMAGE_MARKERS)
+
+
+def check_single_space_rhythm(line):
+    # Criterion 5 rhythm: exactly one space after the sentence
+    # stop and no double spaces anywhere; spacing artifacts read
+    # as a stumble in a one-line joke.
+    if "  " in line:
+        return False
+    return ". " in line and line.count(". ") == 1
+
+
 def check_punch_lands_last(line):
     # The quantified kicker must sit in the final clause, with
-    # nothing after it but the full stop.
+    # nothing after it but the full stop, and it must close on a
+    # duration word: the recurring-cost sting (criterion 2) is
+    # that the damage keeps running, not a one-off price.
     tail = line.rstrip(".").rsplit(",", 1)[-1]
-    return bool(set(words_of(tail)) & NUMBER_WORDS)
+    tail_ws = words_of(tail)
+    if not (set(tail_ws) & NUMBER_WORDS):
+        return False
+    return tail_ws[-1] in {"years", "months", "weeks", "days"}
 
 
 VALIDATORS = [
@@ -182,6 +208,8 @@ VALIDATORS = [
     ("one_clean_punchline", check_one_punchline),
     ("no_filler_words", check_no_filler),
     ("required_elements_advice_damage_number", check_required_elements),
+    ("damage_after_advice", check_damage_after_advice),
+    ("single_space_rhythm", check_single_space_rhythm),
     ("punch_lands_last", check_punch_lands_last),
 ]
 
