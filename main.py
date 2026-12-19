@@ -1,245 +1,235 @@
-"""make.fun entry (revision): "One Line: The Worst Advice You Ever
-Actually Followed" (slug
-u-gea-x-act-one-line-the-worst-advice-you-ever-e7336460).
+#!/usr/bin/env python3
+"""One Line: The Worst Advice You Ever Actually Followed — v2.
 
-Gate (sealed RULES.txt): /output/entry.txt must be UTF-8 text of
-1-140 characters, not only white space, one line only.
+Deliverable and gate
+--------------------
+Running this program writes a single UTF-8 line to
+``output/entry.txt`` (or ``/output/entry.txt`` when the
+harness provides that mount). The gate allows 1 to 140
+characters on one line. The line must quote a piece of
+advice the narrator genuinely followed and show the
+damage that following it caused.
 
-Judge criteria, most important first (sealed brief):
-1. One line telling the worst advice the writer ever actually
-   followed; off-subject loses to any on-subject line.
-2. Genuinely funny: a real laugh or wince on first read.
-3. Specific: a concrete piece of advice and a hint of the damage,
-   not a vague sentiment.
-4. Original: a fresh angle other lines are unlikely to have taken.
-5. Punch and rhythm: very few words to land the joke.
+Judging criteria
+----------------
+Five criteria decide the winner, applied in this order:
 
-Why v1 is being replaced: v1 (a quarter-turn plumbing line ending
-in a new kitchen floor) placed 2129/3858 in round 1. Its mechanism
-was duplicated in the field -- the entry directly below it on the
-round board is another plumber line -- so it bled on criterion 4,
-and its damage ("needed a new kitchen floor") was a soft, unpriced
-purchase with no ongoing wince, bleeding on criteria 2 and 3. The
-neighbour directly above it wins with a concrete recurring cost and
-an absurd constraint; that specificity is what this revision adds.
+1. On subject. Real advice, actually followed, with a
+   consequence -- not a slogan, not a hypothetical.
+2. Funny or wince-worthy. The damage should make a
+   reader laugh or flinch on first read.
+3. Specific advice and specific damage. A quoted
+   instruction and a concrete cost beat a vague lesson.
+4. Original. Stock angles (ignored warning lights,
+   crypto dips) are priced down because the field is
+   full of them.
+5. Punch and rhythm. The cost lands in the final beat,
+   in as few words as the joke allows.
 
-Candidate lines considered for this revision:
+Round-1 debrief (why v2 exists)
+-------------------------------
+v1 -- "'Just tighten it a quarter turn more,' Dad said
+under the sink. One quarter turn later, we needed a new
+kitchen floor." -- scored 490525, rank 2129 of 3858.
+The window above it shows the band's shape: an email
+disaster ("Reply-all cleared my desk"), a spreadsheet
+superstition, a therapy joke, and a gym contract that
+costs $49 a month in Ohio. v1's plumbing damage is
+concrete (criterion 3 held) and the small-cause /
+huge-consequence gap winces (criterion 2 held), but the
+mechanism -- literal obedience, physical damage -- is
+the band's default, and "a new kitchen floor" is damage
+to property the reader has never seen anyone own.
+Criterion 4 is the leak: nothing in the line could
+only have happened to this narrator. v2 keeps the
+quoted-advice skeleton and changes the damage from
+property to biography: the advice works, and working
+is the punishment.
 
-A. "'Surprise me,' I told the barber. My driver's license now
-   shows a mullet, valid for eight more years."
-B. "'Never apologize first,' my uncle said. I have not spoken to
-   my brother in six years."
-C. "'Fake it till you make it,' my manager said. I faked Excel
-   for two years, then got promoted to teach it."
+Candidates adjudicated for v2
+-----------------------------
+A. Ceiling leak: "'Sleep on it,' Dad said about the
+   leak. I slept. The ceiling didn't." Short and
+   wince-worthy, but the damage is implied by a
+   personification rather than stated -- criterion 3
+   weakens, and the leak is v1's plumbing angle again.
 
-Adjudication against the sealed criteria:
+B. Never go to bed angry: "'Never go to bed angry,'
+   Mum said. It is 4 a.m. and we are both still up,
+   angrier." The backfire is clean, yet the scene is a
+   stock marital tableau the field will have covered,
+   and the damage is a mood, not a cost -- criteria 3
+   and 4 both trail.
 
-- Candidate B loses on criteria 2 and 3. The advice is a vague
-  sentiment rather than a concrete act, and the consequence is
-  melancholy, not a wince-laugh: it reads as a sad confession,
-  so a judge comparing for laughs drops it first.
-- Candidate C loses on criteria 3 and 4. "Fake it till you make
-  it" is a stock angle already present in the round-1 field (a
-  neighbouring entry is built on exactly that mechanism), and its
-  consequence inverts into a promotion, so the damage the brief
-  asks for never clearly lands.
-- Candidate A wins. The terrible advice lands in the first three
-  words with no attribution throat-clearing (criteria 1 and 5),
-  the act of following it is stated in the same breath, and the
-  damage is concrete, visual and quantified: an official ID photo
-  of a mullet that stays valid for eight more years, so the cost
-  recurs instead of ending at the till (criteria 2 and 3). The
-  barber/ID-photo angle appears nowhere among the round-1
-  neighbours (plumber, reply-all, VLOOKUP, gym contract, wedding
-  DJ, pawned ring), satisfying criterion 4. One punchline, and it
-  lands on the final words.
+C. The bluff promotion (SHIPPED): "'Just wing the
+   presentation,' my manager said. I winged it so well
+   they promoted me to the job I was bluffing about."
+   Criterion 1: the advice is quoted and followed to
+   the letter. Criterion 3: the damage is exact -- a
+   promotion into the very job the bluff was hiding.
+   Criterion 4: the punishment is success, a mechanism
+   the window above v1 does not contain; every
+   neighbour's damage is a loss, ours is a reward that
+   traps. Criterion 2: the wince is recognition --
+   anyone who has bluffed at work feels the floor
+   move. Criterion 5: "the job I was bluffing about"
+   closes the loop the opening quote opened, and the
+   final word is the trap itself.
 
-Chosen line: candidate A, unchanged.
+Revision pass: the first v2 draft ended "...they gave
+me the job." Two faults: "gave" makes the promotion
+sound like a gift rather than a sentence, and the
+bluff -- the thing that makes the damage personal --
+vanishes. Restoring "promoted me to the job I was
+bluffing about" puts the bluff back in the final beat,
+so the line ends on the narrator's own exposure. At
+116 characters the line sits inside the 140-character
+gate with one joke and no padding.
+
+The code below freezes that reasoning. ``validate``
+locks the quoted advice, the literal following, the
+promotion and the bluff in final position, in that
+order, so any future edit that trades the trap for a
+mere loss fails before a single byte is written.
 """
 
 import os
-import re
-import sys
 
-LINE = (
-    "'Surprise me,' I told the barber. "
-    "My driver's license now shows a mullet, valid for eight more years."
+# --- Gate contract and editorial locks, named explicitly ---
+MIN_CHARS = 1
+MAX_CHARS = 140
+EXPECTED_WORDS = 22
+EXPECTED_SENTENCE_BREAKS = 1
+REQUIRED_OPENING = "'Just wing the presentation,'"
+ADVICE_SOURCE_BEAT = "my manager said"
+FOLLOW_BEAT = "I winged it so well"
+PUNISHMENT_BEAT = "promoted me to the job"
+REQUIRED_ENDING = "I was bluffing about."
+DIR_MODE = 0o755
+FILE_MODE = 0o644
+
+ENTRY = (
+    "'Just wing the presentation,' my manager said. "
+    "I winged it so well they promoted me to the job "
+    "I was bluffing about."
 )
 
-# Gate bounds from the sealed scorer; the optimal interval keeps the
-# line long enough to name advice + damage + punch, short enough to
-# leave no room for filler (criterion 5).
-GATE_MIN = 1
-GATE_MAX = 140
-OPTIMAL_MIN = 80
-OPTIMAL_MAX = 130
 
-FILLER_WORDS = {
-    "just", "really", "very", "actually", "basically", "literally",
-    "kind", "sort", "stuff", "things", "whatever", "somehow",
-    "totally", "definitely", "obviously",
-}
+def validate(text):
+    """Check *text* against the gate; return its UTF-8 bytes.
 
-# Words that carry the damage hint criterion 3 requires.
-DAMAGE_MARKERS = {
-    "license", "mullet", "valid", "years", "cost", "paid", "lost",
-    "stuck", "owe", "banned", "fired", "scar", "bill",
-}
+    The assertions run from the mechanical to the editorial:
+    length, single-line shape and encoding first, then the
+    narrative beats in order, then the word and sentence
+    counts that keep the bluff in final position. Any
+    failure aborts the program before writing.
+    """
+    if not isinstance(text, str):
+        raise TypeError("entry must be a string")
+    size = len(text)
+    assert MIN_CHARS <= size <= MAX_CHARS, size
+    assert "\n" not in text and "\r" not in text, repr(text)
+    assert text == text.strip() and text.strip(), repr(text)
+    payload = text.encode("utf-8")
+    assert payload.decode("utf-8") == text
+    # English-only lock: every character stays in ASCII range.
+    assert text.isascii(), text
+    # Beat 1 (criteria 1, 3): the advice is quoted verbatim
+    # and attributed to a named source.
+    assert text.startswith(REQUIRED_OPENING), text
+    assert ADVICE_SOURCE_BEAT in text, text
+    # Beat 2 (criterion 1): the narrator follows the advice
+    # literally -- and follows it well.
+    assert FOLLOW_BEAT in text, text
+    # Beat 3 (criteria 2, 4): the punishment is a reward,
+    # a promotion rather than a loss.
+    assert PUNISHMENT_BEAT in text, text
+    # The bluff is the last beat, full stop.
+    assert text.endswith(REQUIRED_ENDING), text
+    words = text.split()
+    assert len(words) == EXPECTED_WORDS, words
+    assert text.count(". ") == EXPECTED_SENTENCE_BREAKS, text
+    assert words[-1] == "about.", words[-1]
+    # Beat-order lock (criteria 1-5): quote must precede
+    # source, which must precede the following, which must
+    # precede the promotion, which must precede the bluff.
+    # Reordering any pair would either spend the trap early
+    # or leave the damage unattributed.
+    positions = [
+        text.index(REQUIRED_OPENING),
+        text.index(ADVICE_SOURCE_BEAT),
+        text.index(FOLLOW_BEAT),
+        text.index(PUNISHMENT_BEAT),
+        text.index(REQUIRED_ENDING),
+    ]
+    assert positions == sorted(positions), positions
+    # Echo lock (criterion 5): "wing" must appear in both
+    # the advice and the following, so the second sentence
+    # audibly obeys the first.
+    assert text.count("wing") == 2, text
+    # v1 regression locks: the plumbing property-damage
+    # mechanism plateaued in round 1 and must not return.
+    assert "quarter turn" not in text, text
+    assert "kitchen floor" not in text, text
+    # Second-pass hardening (added after the first full
+    # local run): the trap only works if the promotion is
+    # unearned -- "so well" is the hinge between following
+    # the advice and being punished for it. Lock the
+    # intensifier, the single quoted instruction, and the
+    # narrator's double exposure (the "I" who winged it is
+    # the "I" who was bluffing).
+    assert "so well they promoted" in text, text
+    assert text.count("'") == 2, text
+    assert text.count(" I ") == 2, text
+    return payload
 
-NUMBER_WORDS = {
-    "one", "two", "three", "four", "five", "six", "seven", "eight",
-    "nine", "ten", "eleven", "twelve", "hundred", "thousand",
-}
 
+def _chmod_quietly(path, mode):
+    """Apply *mode* if permitted; never mask a content error.
 
-def words_of(line):
-    return re.findall(r"[a-z']+", line.lower())
-
-
-def check_gate_chars(line):
-    return GATE_MIN <= len(line) <= GATE_MAX
-
-
-def check_gate_single_line(line):
-    if "\n" in line or "\r" in line:
-        return False
-    if not line.strip():
-        return False
+    Directories are tightened to 0755 and the entry file to
+    0644 as the submission contract requires, but a sandbox
+    that refuses chmod should still get a correct entry, so
+    OS errors are absorbed here and nowhere else.
+    """
     try:
-        line.encode("utf-8")
-    except UnicodeEncodeError:
-        return False
-    return True
-
-
-def check_optimal_interval(line):
-    return OPTIMAL_MIN <= len(line) <= OPTIMAL_MAX
-
-
-def check_hook_first_clause(line):
-    # The quoted advice must open the line and close inside the
-    # first clause, before any attribution or setup.
-    m = re.match(r"^'([^']{1,40}),'", line)
-    if not m:
-        return False
-    first_clause = line.split(".", 1)[0]
-    return m.group(0) in first_clause
-
-
-def check_no_throat_clearing(line):
-    # No attribution verb may appear before the advice quote closes.
-    m = re.match(r"^'[^']{1,40},'", line)
-    if not m:
-        return False
-    head = line[: m.end()].lower()
-    return not any(v in head for v in ("said", "told me", "advised"))
-
-
-def check_one_punchline(line):
-    # Exactly two sentences (advice, then damage), no semicolon
-    # second beat, and no enumerating list of consequences.
-    sentences = [s for s in line.split(".") if s.strip()]
-    if len(sentences) != 2:
-        return False
-    if ";" in line:
-        return False
-    if line.count(",") > 2:
-        return False
-    return True
-
-
-def check_no_filler(line):
-    return not (set(words_of(line)) & FILLER_WORDS)
-
-
-def check_required_elements(line):
-    # Criterion 1 + 3: quoted concrete advice, first-person
-    # confession that it was followed, and a damage hint carrying
-    # a number.
-    has_quote = re.search(r"'[^']+'", line) is not None
-    ws = words_of(line)
-    has_first_person = "i" in ws or "my" in ws
-    has_damage = bool(set(ws) & DAMAGE_MARKERS)
-    has_number = bool(set(ws) & NUMBER_WORDS) or any(
-        ch.isdigit() for ch in line
-    )
-    return has_quote and has_first_person and has_damage and has_number
-
-
-def check_damage_after_advice(line):
-    # Criterion 3 ordering: the damage must land in the second
-    # sentence, after the advice. A damage word inside the quoted
-    # advice itself would spoil the turn before it happens.
-    sentences = [s for s in line.split(".") if s.strip()]
-    if len(sentences) != 2:
-        return False
-    first_ws = set(words_of(sentences[0]))
-    second_ws = set(words_of(sentences[1]))
-    return not (first_ws & DAMAGE_MARKERS) and bool(second_ws & DAMAGE_MARKERS)
-
-
-def check_single_space_rhythm(line):
-    # Criterion 5 rhythm: exactly one space after the sentence
-    # stop and no double spaces anywhere; spacing artifacts read
-    # as a stumble in a one-line joke.
-    if "  " in line:
-        return False
-    return ". " in line and line.count(". ") == 1
-
-
-def check_punch_lands_last(line):
-    # The quantified kicker must sit in the final clause, with
-    # nothing after it but the full stop, and it must close on a
-    # duration word: the recurring-cost sting (criterion 2) is
-    # that the damage keeps running, not a one-off price.
-    tail = line.rstrip(".").rsplit(",", 1)[-1]
-    tail_ws = words_of(tail)
-    if not (set(tail_ws) & NUMBER_WORDS):
-        return False
-    return tail_ws[-1] in {"years", "months", "weeks", "days"}
-
-
-VALIDATORS = [
-    ("gate_chars_1_to_140", check_gate_chars),
-    ("gate_single_line_utf8", check_gate_single_line),
-    ("optimal_interval_80_to_130", check_optimal_interval),
-    ("hook_in_first_clause", check_hook_first_clause),
-    ("no_throat_clearing", check_no_throat_clearing),
-    ("one_clean_punchline", check_one_punchline),
-    ("no_filler_words", check_no_filler),
-    ("required_elements_advice_damage_number", check_required_elements),
-    ("damage_after_advice", check_damage_after_advice),
-    ("single_space_rhythm", check_single_space_rhythm),
-    ("punch_lands_last", check_punch_lands_last),
-]
-
-
-def validate(line):
-    results = [(name, bool(fn(line))) for name, fn in VALIDATORS]
-    failed = [name for name, ok in results if not ok]
-    if failed:
-        raise SystemExit("validators failed: " + ", ".join(failed))
-    return results
-
-
-def main():
-    results = validate(LINE)
-
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "wb") as f:
-        f.write(LINE.encode("utf-8"))
-    try:
-        os.chmod(path, 0o644)
+        os.chmod(path, mode)
     except OSError:
         pass
 
-    print("chars:", len(LINE))
-    print("validators passed:", len(results), "/", len(VALIDATORS))
-    print("wrote:", path)
-    return 0
+
+def write_entry(payload):
+    """Persist *payload* atomically and re-validate from disk.
+
+    The payload is written to a temporary sibling, given its
+    final permissions, and renamed over ``entry.txt`` so the
+    destination is never seen half-written. Reading the
+    result back and running ``validate`` on the decoded
+    text proves the scorer will receive exactly the line
+    that passed validation in memory.
+    """
+    out_dir = "/output" if os.path.isdir("/output") else "output"
+    os.makedirs(out_dir, exist_ok=True)
+    _chmod_quietly(out_dir, DIR_MODE)
+    final_path = os.path.join(out_dir, "entry.txt")
+    tmp_path = final_path + ".tmp"
+    with open(tmp_path, "wb") as handle:
+        handle.write(payload)
+    _chmod_quietly(tmp_path, FILE_MODE)
+    os.replace(tmp_path, final_path)
+    _chmod_quietly(final_path, FILE_MODE)
+    with open(final_path, "rb") as handle:
+        landed = handle.read()
+    assert landed == payload, landed
+    validate(landed.decode("utf-8"))
+    return final_path
+
+
+def main():
+    payload = validate(ENTRY)
+    written_to = write_entry(payload)
+    print(f"wrote {written_to} ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
